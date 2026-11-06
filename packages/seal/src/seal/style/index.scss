@@ -1,0 +1,372 @@
+.ce-seal-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .5;
+  background: #000000;
+  z-index: 99;
+}
+
+.ce-seal-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ce-seal-dialog {
+  width: 760px;
+  max-width: 96%;
+  max-height: 94%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  box-shadow: 0 2px 12px 0 rgb(56 56 56 / 20%);
+  border: 1px solid #e2e6ed;
+  border-radius: 2px;
+}
+
+.ce-seal-header {
+  height: 40px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e6ed;
+}
+
+.ce-seal-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.ce-seal-close {
+  cursor: pointer;
+  font-size: 18px;
+  font-style: normal;
+  color: #999999;
+
+  &:hover {
+    color: #333333;
+  }
+}
+
+// 正文：左侧配置列 + 右侧预览区
+.ce-seal-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px 15px;
+  overflow: hidden;
+}
+
+.ce-seal-config {
+  width: 330px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.ce-seal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.ce-seal-section-title {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333333;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 12px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    background: #cf2b1d;
+  }
+}
+
+.ce-seal-tabs {
+  display: flex;
+  height: 36px;
+  border: 1px solid #e2e6ed;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ce-seal-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  color: #666666;
+  background: #f7f8fa;
+
+  &.active {
+    color: #cf2b1d;
+    background: #ffffff;
+    font-weight: 600;
+  }
+
+  & + & {
+    border-left: 1px solid #e2e6ed;
+  }
+}
+
+.ce-seal-form-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.ce-seal-form-label {
+  width: 62px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #666666;
+  text-align: right;
+}
+
+.ce-seal-form-item input[type='text'],
+.ce-seal-form-item input[type='number'],
+.ce-seal-form-item select {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #d9dee6;
+  border-radius: 2px;
+  font-size: 13px;
+  color: #333333;
+  outline: none;
+
+  &:focus {
+    border-color: #cf2b1d;
+  }
+}
+
+.ce-seal-form-item input[type='color'] {
+  width: 40px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #d9dee6;
+  border-radius: 2px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.ce-seal-form-item input[type='number'] {
+  width: 80px;
+  flex: none;
+}
+
+.ce-seal-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #333333;
+  cursor: pointer;
+
+  input {
+    accent-color: #cf2b1d;
+  }
+}
+
+.ce-seal-upload-tip {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #999999;
+  line-height: 1.6;
+}
+
+.ce-seal-upload-button {
+  margin-top: 12px;
+  height: 32px;
+  padding: 0 18px;
+  border: 1px solid #cf2b1d;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #cf2b1d;
+  font-size: 13px;
+  cursor: pointer;
+
+  &:hover {
+    background: #fdf1ef;
+  }
+}
+
+// 预览区：透明底印章用棋盘格背景展示
+.ce-seal-preview {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ce-seal-preview-body {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e6ed;
+  border-radius: 2px;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #f2f3f5 25%, transparent 25%, transparent 75%, #f2f3f5 75%),
+    linear-gradient(45deg, #f2f3f5 25%, transparent 25%, transparent 75%, #f2f3f5 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+
+  img {
+    display: block;
+  }
+}
+
+.ce-seal-preview-error {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 13px;
+  color: #999999;
+}
+
+.ce-seal-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 15px;
+  border-top: 1px solid #e2e6ed;
+}
+
+.ce-seal-mode {
+  display: flex;
+  border: 1px solid #d9dee6;
+  border-radius: 2px;
+  overflow: hidden;
+
+  button {
+    height: 30px;
+    padding: 0 14px;
+    border: none;
+    background: #ffffff;
+    color: #666666;
+    font-size: 13px;
+    cursor: pointer;
+
+    &.active {
+      background: #cf2b1d;
+      color: #ffffff;
+    }
+  }
+}
+
+.ce-seal-paging {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #666666;
+
+  input {
+    width: 56px;
+    height: 28px;
+    padding: 0 6px;
+    border: 1px solid #d9dee6;
+    border-radius: 2px;
+    font-size: 13px;
+    outline: none;
+
+    &:focus {
+      border-color: #cf2b1d;
+    }
+  }
+}
+
+.ce-seal-page-total {
+  color: #999999;
+}
+
+.ce-seal-error {
+  width: 100%;
+  font-size: 12px;
+  color: #d93838;
+}
+
+.ce-seal-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+
+  button {
+    height: 32px;
+    padding: 0 18px;
+    border-radius: 2px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  button:first-child {
+    border: 1px solid #d9dee6;
+    background: #ffffff;
+    color: #666666;
+  }
+}
+
+.ce-seal-confirm {
+  border: none !important;
+  background: #cf2b1d !important;
+  color: #ffffff !important;
+
+  &:hover {
+    background: #b91f14 !important;
+  }
+}
+
+// 落章模式：跟随鼠标的印章预览
+.ce-seal-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: .65;
+}
+
+// 落章模式：顶部提示条
+.ce-seal-placement-tip {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  padding: 7px 18px;
+  border-radius: 2px;
+  background: rgb(20 21 24 / 85%);
+  color: #ffffff;
+  font-size: 13px;
+  pointer-events: none;
+}

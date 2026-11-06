@@ -89,4 +89,7 @@ features:
   - title: Temperature Chart
     details: Nursing-standard temperature sheet with vital sign curves and nursing data table
     link: /en/plugins/temperature-chart
+  - title: Seal
+    details: Built-in round / oval seal generation or image upload, with click-to-place and paging seals
+    link: /en/plugins/seal
 ---

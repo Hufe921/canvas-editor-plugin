@@ -18,6 +18,7 @@
 | [markdown](./markdown)                     | Markdown 导入导出 |
 | [spellcheck](./spellcheck)                 | 英文拼写检查      |
 | [signature](./signature)                   | 手写签名          |
+| [seal](./seal)                             | 印章/骑缝章       |
 | [find-replace](./find-replace)             | 查找替换          |
 | [mention](./mention)                       | @提及             |
 | [comment](./comment)                       | 批注              |

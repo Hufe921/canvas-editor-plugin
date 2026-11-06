@@ -158,6 +158,55 @@ command.executeSignature({
 })
 ```
 
+- @hufe921/canvas-editor-plugin-seal
+
+```javascript
+import Editor from '@hufe921/canvas-editor'
+import sealPlugin from '@hufe921/canvas-editor-plugin-seal'
+
+const instance = new Editor()
+instance.use(sealPlugin)
+
+// 打开盖章面板：内建生成圆形公章/椭圆章或上传图片，支持点击落章与骑缝章
+command.executeSeal({
+  locale?: string, // 面板语言（内置 zhCN、en），默认取编辑器 locale 配置
+  lang?: Partial<ISealLang>, // 覆盖对应语言的面板文案
+  defaultBuild?: ISealBuildOptions, // 面板初始生成参数
+  onPlaced?: (result: ISealPlaceResult) => void, // 普通盖章每次落章回调
+  onPagingPlaced?: (result: ISealPagingResult) => void // 骑缝章插入回调
+})
+
+// 编程式落章（pageNo 从 1 开始，x/y 为页面逻辑坐标）
+command.executeSealPlace({
+  value: string,
+  width: number,
+  height: number,
+  pageNo: number,
+  x: number,
+  y: number
+})
+
+// 插入（或刷新）骑缝章：整章按页均分，每页右缘一片
+command.executeSealPaging({
+  value: string,
+  width: number,
+  height: number,
+  naturalWidth: number,
+  fromPageNo?: number,
+  toPageNo?: number,
+  offsetX?: number,
+  y?: number
+})
+
+// 仅生成印章图片（不插入文档）
+import { buildSealImage, SealType } from '@hufe921/canvas-editor-plugin-seal'
+const { dataURL, width, height } = buildSealImage({
+  type: SealType.ROUND,
+  unitName: '华飞科技有限公司',
+  caption: '合同专用章'
+})
+```
+
 - @hufe921/canvas-editor-plugin-menstrual-history
 
 ```javascript

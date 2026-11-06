@@ -89,4 +89,7 @@ features:
   - title: 体温单
     details: 护理规范体温单绘制，体温 / 脉搏曲线与护理数据表格
     link: /plugins/temperature-chart
+  - title: 盖章
+    details: 内建生成圆形公章 / 椭圆章或上传印章图片，支持点击落章与骑缝章
+    link: /plugins/seal
 ---

@@ -16,6 +16,7 @@ import markdownPlugin from '@hufe921/canvas-editor-plugin-markdown'
 import menstrualHistoryPlugin from '@hufe921/canvas-editor-plugin-menstrual-history'
 import mentionPlugin from '@hufe921/canvas-editor-plugin-mention'
 import ofdPlugin, { prefetchOfdFonts } from '@hufe921/canvas-editor-plugin-ofd'
+import sealPlugin from '@hufe921/canvas-editor-plugin-seal'
 import signaturePlugin from '@hufe921/canvas-editor-plugin-signature'
 import snakePlugin from '@hufe921/canvas-editor-plugin-snake'
 import typingPlugin from '@hufe921/canvas-editor-plugin-typing'
@@ -96,11 +97,13 @@ instance.use(mentionPlugin, {
   }
 })
 instance.use(ofdPlugin)
+instance.use(sealPlugin)
 // OFD 导出字体按需懒加载（首屏零请求）；页面 load 完成且延迟 3 秒后
 // 再后台预取，避免与首屏资源竞争带宽，同时消除首次导出的下载等待
 window.addEventListener('load', () => {
   window.setTimeout(() => {
-    prefetchOfdFonts('/canvas-editor-plugin-demo/fonts/').catch(() => {})
+    // 后台预取失败不影响功能（导出时会再次尝试下载）
+    prefetchOfdFonts('/canvas-editor-plugin-demo/fonts/').catch(() => undefined)
   }, 3000)
 })
 instance.use(signaturePlugin)
@@ -423,6 +426,18 @@ const toolbarGroups: IToolbarGroup[] = [
             height: 180,
             exportType: 'svg'
           })
+        }
+      },
+      {
+        label: '盖章',
+        icon: icon(
+          '<circle cx="8" cy="8" r="6.2"/>' +
+            '<path d="M8 4.8l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2L5.1 7l2-.3z"/>'
+        ),
+        tip: '生成或上传印章，支持点击落章与骑缝章',
+        toast: '已打开盖章面板',
+        onClick: () => {
+          command.executeSeal()
         }
       }
     ]

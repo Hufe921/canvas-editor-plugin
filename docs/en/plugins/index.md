@@ -18,6 +18,7 @@ This plugin library includes the following plugins:
 | [markdown](./markdown)                     | Markdown Import/Export      |
 | [spellcheck](./spellcheck)                 | English Spellcheck          |
 | [signature](./signature)                   | Handwritten Signature       |
+| [seal](./seal)                             | Seal / Paging Seal          |
 | [find-replace](./find-replace)             | Find and Replace            |
 | [mention](./mention)                       | @Mention                    |
 | [comment](./comment)                       | Comment                     |

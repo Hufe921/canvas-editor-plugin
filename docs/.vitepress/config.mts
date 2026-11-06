@@ -49,6 +49,7 @@ export default defineConfig({
                 { text: '月经史', link: '/plugins/menstrual-history' },
                 { text: '拼写检查', link: '/plugins/spellcheck' },
                 { text: '签名', link: '/plugins/signature' },
+                { text: '盖章', link: '/plugins/seal' },
                 { text: '查找替换', link: '/plugins/find-replace' },
                 { text: '@提及', link: '/plugins/mention' },
                 { text: '批注', link: '/plugins/comment' },
@@ -137,6 +138,10 @@ export default defineConfig({
                 {
                   text: 'Signature',
                   link: '/en/plugins/signature'
+                },
+                {
+                  text: 'Seal',
+                  link: '/en/plugins/seal'
                 },
                 {
                   text: 'Find and Replace',
