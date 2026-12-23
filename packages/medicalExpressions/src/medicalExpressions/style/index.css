@@ -1,0 +1,261 @@
+.medical-expressions-dialog-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(0 0 0 / 25%);
+  box-sizing: border-box;
+}
+
+.medical-expressions-dialog {
+  width: 500px;
+  max-width: 100%;
+  overflow: hidden;
+  color: #1f2329;
+  background: #fff;
+  border: 1px solid #e2e6ed;
+  border-radius: 4px;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 16%);
+}
+
+.medical-expressions-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 20px;
+  border-bottom: 1px solid #edf0f5;
+  box-sizing: border-box;
+}
+
+.medical-expressions-dialog__title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.medical-expressions-dialog__close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: #8f959e;
+  font-size: 22px;
+  line-height: 26px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.medical-expressions-dialog__close:hover {
+  color: #1f2329;
+  background: #f2f3f5;
+}
+
+.medical-expressions-dialog__body {
+  padding: 20px 32px 16px;
+}
+
+.medical-expressions-dialog__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 40px;
+}
+
+.medical-expressions-dialog__fields--quadrant {
+  position: relative;
+  column-gap: 64px;
+  row-gap: 18px;
+}
+
+.medical-expressions-dialog__fields--quadrant::before,
+.medical-expressions-dialog__fields--quadrant::after {
+  position: absolute;
+  z-index: 0;
+  content: '';
+  background: #1f2329;
+  pointer-events: none;
+}
+
+.medical-expressions-dialog__fields--quadrant::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+}
+
+.medical-expressions-dialog__fields--quadrant::after {
+  top: 50%;
+  right: -16px;
+  left: -16px;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.medical-expressions-dialog--diagonal {
+  width: 600px;
+}
+
+.medical-expressions-dialog__fields--diagonal {
+  position: relative;
+  grid-template-areas:
+    '. top .'
+    'left . right'
+    '. bottom .';
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 12px;
+  min-height: 194px;
+  padding: 4px 12px;
+}
+
+.medical-expressions-dialog__fields--diagonal::before,
+.medical-expressions-dialog__fields--diagonal::after {
+  position: absolute;
+  top: 50%;
+  left: 7%;
+  z-index: 0;
+  width: 86%;
+  height: 2px;
+  content: '';
+  background: #1f2329;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.medical-expressions-dialog__fields--diagonal::before {
+  transform: rotate(23deg);
+}
+
+.medical-expressions-dialog__fields--diagonal::after {
+  transform: rotate(-23deg);
+}
+
+.medical-expressions-dialog__fields--diagonal .medical-expressions-dialog__field:nth-child(1) {
+  grid-area: top;
+}
+
+.medical-expressions-dialog__fields--diagonal .medical-expressions-dialog__field:nth-child(2) {
+  grid-area: left;
+}
+
+.medical-expressions-dialog__fields--diagonal .medical-expressions-dialog__field:nth-child(3) {
+  grid-area: right;
+}
+
+.medical-expressions-dialog__fields--diagonal .medical-expressions-dialog__field:nth-child(4) {
+  grid-area: bottom;
+}
+
+.medical-expressions-dialog__field {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.medical-expressions-dialog__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.medical-expressions-dialog__input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  color: #1f2329;
+  font-size: 13px;
+  background: #fff;
+  border: 1px solid #d0d3d6;
+  border-radius: 4px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.medical-expressions-dialog__input:focus {
+  border-color: #1e80ff;
+  box-shadow: 0 0 0 2px rgb(30 128 255 / 10%);
+}
+
+.medical-expressions-dialog__auto-size {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 18px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.medical-expressions-dialog__auto-size input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #1e80ff;
+}
+
+.medical-expressions-dialog__error {
+  min-height: 18px;
+  margin-top: 8px;
+  color: #f54a45;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.medical-expressions-dialog__footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 12px 24px;
+  border-top: 1px solid #edf0f5;
+}
+
+.medical-expressions-dialog__button {
+  min-width: 80px;
+  height: 34px;
+  padding: 0 18px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.medical-expressions-dialog__button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.medical-expressions-dialog__button--cancel {
+  color: #1f2329;
+  background: #fff;
+  border: 1px solid #d0d3d6;
+}
+
+.medical-expressions-dialog__button--confirm {
+  color: #fff;
+  background: #1e80ff;
+  border: 1px solid #1e80ff;
+}
+
+.medical-expressions-dialog__button--confirm:hover:not(:disabled) {
+  background: #1170ee;
+}
+
+@media (max-width: 540px) {
+  .medical-expressions-dialog__body {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .medical-expressions-dialog__fields,
+  .medical-expressions-dialog__fields--quadrant {
+    column-gap: 28px;
+  }
+
+  .medical-expressions-dialog__label {
+    font-size: 12px;
+  }
+}

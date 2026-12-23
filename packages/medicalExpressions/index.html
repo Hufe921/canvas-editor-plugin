@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>canvas-editor-plugin-medical-expressions</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, 'Microsoft YaHei', sans-serif;
+      }
+      .toolbar {
+        padding: 12px;
+        border-bottom: 1px solid #e2e6ed;
+      }
+      #editor {
+        width: 100vw;
+        height: calc(100vh - 57px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button id="insert" type="button">插入月经史1</button>
+      双击插入的表达式可再次编辑
+    </div>
+    <div id="editor"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

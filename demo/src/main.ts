@@ -13,6 +13,10 @@ import findReplacePlugin from '@hufe921/canvas-editor-plugin-find-replace'
 import floatingToolbarPlugin from '@hufe921/canvas-editor-plugin-floating-toolbar'
 import formulaPlugin from '@hufe921/canvas-editor-plugin-formula'
 import markdownPlugin from '@hufe921/canvas-editor-plugin-markdown'
+import medicalExpressionsPlugin, {
+  MENSTRUAL_HISTORY_1_TYPE,
+  MENSTRUAL_HISTORY_2_TYPE
+} from '@hufe921/canvas-editor-plugin-medical-expressions'
 import menstrualHistoryPlugin from '@hufe921/canvas-editor-plugin-menstrual-history'
 import mentionPlugin from '@hufe921/canvas-editor-plugin-mention'
 import ofdPlugin, { prefetchOfdFonts } from '@hufe921/canvas-editor-plugin-ofd'
@@ -78,6 +82,7 @@ instance.use(findReplacePlugin)
 instance.use(floatingToolbarPlugin)
 instance.use(formulaPlugin)
 instance.use(markdownPlugin)
+instance.use(medicalExpressionsPlugin)
 instance.use(menstrualHistoryPlugin)
 instance.use(mentionPlugin, {
   dataList: [
@@ -355,6 +360,33 @@ const toolbarGroups: IToolbarGroup[] = [
               console.log('用户取消了操作')
             }
           })
+        }
+      },
+      {
+        label: '月经史1',
+        icon: icon(
+          '<rect x="2" y="2" width="12" height="12" rx="1"/>' +
+            '<path d="M8 2v12M2 8h12M4 5h1M11 5h1M4 11h1M11 11h1"/>'
+        ),
+        tip: '录入月经史并以 KaTeX 公式插入，双击已插入的表达式可再次编辑',
+        toast: '已打开月经史1编辑弹窗',
+        onClick: () => {
+          command.executeInsertMedicalExpression(MENSTRUAL_HISTORY_1_TYPE)
+        }
+      },
+      {
+        label: '月经史2',
+        icon: icon(
+          '<path d="M3 3l10 10M13 3L3 13"/>' +
+            '<circle cx="8" cy="3.2" r="0.7" fill="currentColor" stroke="none"/>' +
+            '<circle cx="3.2" cy="8" r="0.7" fill="currentColor" stroke="none"/>' +
+            '<circle cx="12.8" cy="8" r="0.7" fill="currentColor" stroke="none"/>' +
+            '<circle cx="8" cy="12.8" r="0.7" fill="currentColor" stroke="none"/>'
+        ),
+        tip: '录入月经史并以 X 形公式插入，双击已插入的表达式可再次编辑',
+        toast: '已打开月经史2编辑弹窗',
+        onClick: () => {
+          command.executeInsertMedicalExpression(MENSTRUAL_HISTORY_2_TYPE)
         }
       },
       {
