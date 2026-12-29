@@ -51,6 +51,7 @@ export default defineConfig({
                 { text: '签名', link: '/plugins/signature' },
                 { text: '盖章', link: '/plugins/seal' },
                 { text: '查找替换', link: '/plugins/find-replace' },
+                { text: '多语言（i18n）', link: '/plugins/i18n' },
                 { text: '@提及', link: '/plugins/mention' },
                 { text: '批注', link: '/plugins/comment' },
                 { text: '输入联想', link: '/plugins/suggestion' },
@@ -146,6 +147,10 @@ export default defineConfig({
                 {
                   text: 'Find and Replace',
                   link: '/en/plugins/find-replace'
+                },
+                {
+                  text: 'Languages (i18n)',
+                  link: '/en/plugins/i18n'
                 },
                 {
                   text: 'Mention',

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>canvas-editor-plugin-i18n</title>
+    <style>
+      body {
+        margin: 20px;
+        font-family: Arial, 'Microsoft YaHei', sans-serif;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      select {
+        height: 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app">
+      <div class="toolbar">
+        <label for="locale">界面语言</label>
+        <select id="locale"></select>
+        <span id="locale-preview"></span>
+      </div>
+      <div id="editor"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

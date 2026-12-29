@@ -74,6 +74,9 @@ importers:
       '@hufe921/canvas-editor-plugin-formula':
         specifier: workspace:*
         version: link:../packages/formula
+      '@hufe921/canvas-editor-plugin-i18n':
+        specifier: workspace:*
+        version: link:../packages/i18n
       '@hufe921/canvas-editor-plugin-markdown':
         specifier: workspace:*
         version: link:../packages/markdown
@@ -589,6 +592,33 @@ importers:
       '@hufe921/canvas-editor':
         specifier: 0.9.37
         version: 0.9.37
+      '@rollup/plugin-typescript':
+        specifier: ^10.0.1
+        version: 10.0.1(rollup@3.30.0)(tslib@2.8.1)(typescript@5.9.3)
+      '@typescript-eslint/eslint-plugin':
+        specifier: 4.33.0
+        version: 4.33.0(@typescript-eslint/parser@4.33.0(eslint@7.32.0)(typescript@5.9.3))(eslint@7.32.0)(typescript@5.9.3)
+      '@typescript-eslint/parser':
+        specifier: 4.33.0
+        version: 4.33.0(eslint@7.32.0)(typescript@5.9.3)
+      eslint:
+        specifier: 7.32.0
+        version: 7.32.0
+      simple-git-hooks:
+        specifier: ^2.8.1
+        version: 2.13.1
+      typescript:
+        specifier: ^5.0.2
+        version: 5.9.3
+      vite:
+        specifier: ^4.3.9
+        version: 4.5.14(@types/node@20.19.41)(sass@1.99.0)
+
+  packages/i18n:
+    devDependencies:
+      '@hufe921/canvas-editor':
+        specifier: 1.0.2
+        version: 1.0.2
       '@rollup/plugin-typescript':
         specifier: ^10.0.1
         version: 10.0.1(rollup@3.30.0)(tslib@2.8.1)(typescript@5.9.3)

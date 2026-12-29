@@ -1,0 +1,64 @@
+{
+  "name": "@hufe921/canvas-editor-plugin-i18n",
+  "author": "Hufe",
+  "license": "MIT",
+  "version": "0.0.1",
+  "description": "tree-shakable additional language packs for canvas-editor",
+  "type": "module",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "typings": "./dist/src/i18n/index.d.ts",
+  "main": "./dist/i18n.cjs",
+  "module": "./dist/i18n.js",
+  "exports": {
+    ".": {
+      "types": "./dist/src/i18n/index.d.ts",
+      "import": "./dist/i18n.js",
+      "require": "./dist/i18n.cjs"
+    },
+    "./locales/*": {
+      "types": "./dist/src/i18n/lang/*.d.ts",
+      "import": "./dist/locales/*.js",
+      "require": "./dist/locales/*.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hufe921/canvas-editor-plugin.git"
+  },
+  "keywords": [
+    "canvas-editor",
+    "i18n",
+    "locale",
+    "language",
+    "multi-language",
+    "tree-shakable"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --mode lib",
+    "type:check": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@hufe921/canvas-editor": ">=1.0.2"
+  },
+  "devDependencies": {
+    "@hufe921/canvas-editor": "1.0.2",
+    "@rollup/plugin-typescript": "^10.0.1",
+    "@typescript-eslint/eslint-plugin": "4.33.0",
+    "@typescript-eslint/parser": "4.33.0",
+    "eslint": "7.32.0",
+    "simple-git-hooks": "^2.8.1",
+    "typescript": "^5.0.2",
+    "vite": "^4.3.9"
+  }
+}

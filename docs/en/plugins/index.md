@@ -20,6 +20,7 @@ This plugin library includes the following plugins:
 | [signature](./signature)                   | Handwritten Signature       |
 | [seal](./seal)                             | Seal / Paging Seal          |
 | [find-replace](./find-replace)             | Find and Replace            |
+| [i18n](./i18n)                             | Editor Interface Languages  |
 | [mention](./mention)                       | @Mention                    |
 | [comment](./comment)                       | Comment                     |
 | [suggestion](./suggestion)                 | Suggestion                  |

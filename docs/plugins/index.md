@@ -20,6 +20,7 @@
 | [signature](./signature)                   | 手写签名          |
 | [seal](./seal)                             | 印章/骑缝章       |
 | [find-replace](./find-replace)             | 查找替换          |
+| [i18n](./i18n)                             | 编辑器多语言界面  |
 | [mention](./mention)                       | @提及             |
 | [comment](./comment)                       | 批注              |
 | [suggestion](./suggestion)                 | 输入联想          |

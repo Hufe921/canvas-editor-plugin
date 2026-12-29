@@ -270,6 +270,22 @@ instance.command.executeFindReplace({
 })
 ```
 
+- @hufe921/canvas-editor-plugin-i18n
+
+```javascript
+import Editor from '@hufe921/canvas-editor'
+import i18nPlugin from '@hufe921/canvas-editor-plugin-i18n'
+import { ja } from '@hufe921/canvas-editor-plugin-i18n/locales/ja'
+
+const instance = new Editor()
+
+// register and activate Japanese only; other packs are not bundled
+instance.use(i18nPlugin, {
+  locale: 'ja',
+  langMap: { ja }
+})
+```
+
 - @hufe921/canvas-editor-plugin-mention
 
 ```javascript
